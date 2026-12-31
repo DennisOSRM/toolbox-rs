@@ -78,7 +78,7 @@ impl<T: Integer + std::clone::Clone + Copy + std::ops::AddAssign + std::ops::Sub
     // internal helper function to compute 2 << lsb(n)
     fn largest_power_of_two_divisor(n: usize) -> usize {
         // TODO: should this go into math.rs if generally useful?
-        n & n.wrapping_neg()
+        n.isolate_lowest_one()
     }
 
     pub fn range(&self, i: usize, j: usize) -> T {

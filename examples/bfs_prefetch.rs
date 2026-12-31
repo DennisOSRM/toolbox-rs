@@ -57,11 +57,10 @@ fn bfs(csr: &Csr, source: u32, seen: &mut [u32], queue: &mut VecDeque<u32>) -> u
         settled += 1;
         let node = node as usize;
         let (from, to) = (csr.begins[node] as usize, csr.begins[node + 1] as usize);
-        for edge in from..to {
-            let target = csr.targets[edge] as usize;
-            if seen[target] == u32::MAX {
-                seen[target] = node as u32;
-                queue.push_back(target as u32);
+        for &target in &csr.targets[from..to] {
+            if seen[target as usize] == u32::MAX {
+                seen[target as usize] = node as u32;
+                queue.push_back(target);
             }
         }
     }
@@ -123,11 +122,10 @@ fn bfs_prefetching(csr: &Csr, source: u32, seen: &mut [u32], queue: &mut VecDequ
 
         let node = node as usize;
         let (from, to) = (csr.begins[node] as usize, csr.begins[node + 1] as usize);
-        for edge in from..to {
-            let target = csr.targets[edge] as usize;
-            if seen[target] == u32::MAX {
-                seen[target] = node as u32;
-                queue.push_back(target as u32);
+        for &target in &csr.targets[from..to] {
+            if seen[target as usize] == u32::MAX {
+                seen[target as usize] = node as u32;
+                queue.push_back(target);
             }
         }
     }

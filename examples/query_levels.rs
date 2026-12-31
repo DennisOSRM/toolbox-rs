@@ -70,7 +70,7 @@ fn main() {
                 let cell = directory.cell_of(node, level);
                 cell != directory.cell_of(source, level) && cell != directory.cell_of(target, level)
             });
-            at_level[used.map_or(levels, |level| level)] += 1;
+            at_level[used.unwrap_or(levels)] += 1;
 
             if used != Some(top) {
                 // it went finer than the top, so it had better be inside one
