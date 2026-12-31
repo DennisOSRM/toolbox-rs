@@ -104,7 +104,7 @@ impl Codec {
             Self::Zstd => {
                 zstd::encode_all(raw, effort.clamp(1, 22)).expect("a buffer does not fail to write")
             }
-            Self::Lz4 => lz4_flex::compress_prepend_size(raw),
+            Self::Lz4 => lz4_flex::block::compress_prepend_size(raw),
         }
     }
 
@@ -127,9 +127,8 @@ impl Codec {
                 Ok(out)
             }
             Self::Zstd => zstd::decode_all(stored).map_err(|why| format!("zstd: {why}")),
-            Self::Lz4 => {
-                lz4_flex::decompress_size_prepended(stored).map_err(|why| format!("lz4: {why}"))
-            }
+            Self::Lz4 => lz4_flex::block::decompress_size_prepended(stored)
+                .map_err(|why| format!("lz4: {why}")),
         }
     }
 
