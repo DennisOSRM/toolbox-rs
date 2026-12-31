@@ -265,10 +265,7 @@ where
             position = (position + 1) % MAX_ELEMENTS;
         }
 
-        if self.positions[position].time == self.current_timestamp.0 {
-            return true;
-        }
-        false
+        self.positions[position].time == self.current_timestamp.0
     }
 
     /// Clears the hash table by incrementing the timestamp.

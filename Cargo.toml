@@ -1,7 +1,6 @@
 [package]
 description = "A toolbox of basic data structures and algorithms"
 edition = "2024"
-homepage = "https://github.com/DennisOSRM/toolbox-rs"
 license = "MIT"
 name = "toolbox-rs"
 readme = "README.md"
